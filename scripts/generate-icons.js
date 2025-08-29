@@ -54,7 +54,7 @@ const path = require('path');
 const iconSizes = [16, 32, 72, 96, 128, 144, 152, 192, 384, 512];
 const iconsDir = path.join(__dirname, '../public/icons');
 
-console.log('🎨 Icon Generation Guide for Hafida Belayd Portfolio');
+console.log('🎨 Icon Generation Guide for Abdelhadi Essabri Portfolio');
 console.log('==================================================\n');
 
 // Check which icons are missing

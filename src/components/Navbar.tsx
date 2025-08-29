@@ -9,11 +9,8 @@ import { Home, Briefcase, BookOpen, Globe, Palette, Database } from "lucide-reac
 
 const navLinks = [
   { name: "Home", href: "/", icon: Home },
+  { name: "Parcours & Experience", href: "/experience", icon: Database },
   { name: "Projects", href: "/projects", icon: Briefcase },
-  { name: "Websites", href: "/websites", icon: Globe },
-  { name: "Graphics", href: "/graphics", icon: Palette },
-  { name: "MY PLANET IN DATA", href: "/data-science", icon: Database },
-  { name: "Blog", href: "/blog", icon: BookOpen },
 ];
 
 export default function Navbar() {
@@ -25,7 +22,7 @@ export default function Navbar() {
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center">
             <Link href="/" className="text-3xl font-bold text-foreground">
-              H ∩ B
+              A ∩ E
             </Link>
           </div>
           

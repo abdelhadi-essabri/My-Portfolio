@@ -1,38 +1,46 @@
-import ProjectsGrid  from "@/components/ProjectsGrid";
+import ProjectsGrid from "@/components/ProjectsGrid";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Projects - Data Analysis & AI Portfolio",
-  description: "Explore Hafida Belayd's data analysis and AI projects. View Python, Machine Learning, Power BI, and data visualization projects with GitHub links and live demos. Professional portfolio showcasing technical expertise.",
+  title: "Projets - Ingénieur IA & Machine Learning Portfolio",
+  description: "Explorez les projets d'Abdelhadi Essabri en Intelligence Artificielle et Machine Learning. Découvrez des projets en IA agentique, LLM, Deep Learning, MLOps avec liens GitHub et démos en direct. Portfolio professionnel démontrant une expertise technique avancée.",
   keywords: [
-    "Data Analysis Projects",
-    "Python Projects",
-    "Machine Learning Projects",
-    "Power BI Projects",
-    "Data Visualization",
-    "AI Projects",
+    "Projets IA",
+    "Projets Machine Learning",
+    "Projets Deep Learning",
+    "Projets MLOps",
+    "IA Agentique",
+    "LLM Projects",
+    "RAG Projects",
+    "Transformers Projects",
+    "PyTorch Projects",
+    "Python IA Projects",
+    "MCP Projects",
+    "A2A Projects",
+    "Computer Vision Projects",
+    "NLP Projects",
+    "Reinforcement Learning Projects",
+    "Portfolio IA",
     "GitHub Projects",
-    "Portfolio Projects",
-    "Data Science Portfolio",
-    "Machine Learning Portfolio",
-    "Python Development Projects",
-    "Business Intelligence Projects"
+    "Portfolio Technique",
+    "Projets Intelligence Artificielle",
+    "Machine Learning Portfolio"
   ],
   openGraph: {
-    title: "Projects - Data Analysis & AI Portfolio | Hafida Belayd",
-    description: "Explore Hafida Belayd's data analysis and AI projects. View Python, Machine Learning, Power BI, and data visualization projects with GitHub links and live demos.",
-    url: "https://hafida-belayd.netlify.app/projects",
+    title: "Projets - Ingénieur IA & Machine Learning Portfolio | Abdelhadi Essabri",
+    description: "Explorez les projets d'Abdelhadi Essabri en Intelligence Artificielle et Machine Learning. Découvrez des projets en IA agentique, LLM, Deep Learning, MLOps avec liens GitHub et démos.",
+    url: "https://abdelhadi-essabri.netlify.app/projects",
     type: "website",
-    siteName: "Hafida Belayd Portfolio",
+    siteName: "Abdelhadi Essabri Portfolio",
   },
   twitter: {
-    title: "Projects - Data Analysis & AI Portfolio | Hafida Belayd",
-    description: "Explore Hafida Belayd's data analysis and AI projects. View Python, Machine Learning, Power BI, and data visualization projects with GitHub links and live demos.",
+    title: "Projets - Ingénieur IA & Machine Learning Portfolio | Abdelhadi Essabri",
+    description: "Explorez les projets d'Abdelhadi Essabri en Intelligence Artificielle et Machine Learning. Découvrez des projets en IA agentique, LLM, Deep Learning, MLOps avec liens GitHub et démos.",
     card: "summary_large_image",
   },
   alternates: {
-    canonical: "https://hafida-belayd.netlify.app/projects",
+    canonical: "https://abdelhadi-essabri.netlify.app/projects",
   },
 };
 
@@ -40,12 +48,12 @@ export default function Projects() {
   return (
     <div className="min-h-screen">
       <main className="container mx-auto px-4 py-16">
-        <Breadcrumbs items={[{ label: "Projects" }]} />
+        <Breadcrumbs items={[{ label: "Projets" }]} />
         <h1 className="text-5xl font-bold mb-24 text-center">
-            👩‍💻Projects
+          Projets
         </h1>
         <ProjectsGrid />
       </main>
     </div>
-  )
+  );
 }

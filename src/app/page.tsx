@@ -3,7 +3,9 @@ import AboutMe from '@/components/AboutMe';
 import Technologies from '@/components/Technologies';
 import FeaturedProjects from '@/components/FeaturedProjects';
 import LatestPosts from '@/components/LatestPosts';
-import GitHubStats from '@/components/GitHubStats';
+import CurrentFocus from '@/components/CurrentFocus';
+//import GitHubStats from '@/components/GitHubStats';
+import  CompaniesWorkedWith from '@/components/CompaniesWorkedWith'
 import Timeline from '@/components/Timeline';
 import Languages from '@/components/Languages';
 import Hobbies from '@/components/Hobbies';
@@ -28,7 +30,7 @@ const HomePage: React.FC = async () => {
             <AboutMe />
           </div>
           <div>
-            <GitHubStats />
+            <CompaniesWorkedWith />
           </div>
         </div>
 
@@ -44,25 +46,21 @@ const HomePage: React.FC = async () => {
             <Technologies />
           </div>
 
-          {/* Timeline - Spans full width */}
-          <div className="lg:col-span-3">
-            <Timeline />
-          </div>
-
-          {/* Latest Posts */}
+          {/* Current Focus */}
           <div className="lg:col-span-2">
-            <LatestPosts posts={latestPosts} />
+            <CurrentFocus />
           </div>
 
           {/* Languages */}
           <div>
             <Languages />
           </div>
-
-          {/* Hobbies */}
+          {/* Ajoutez cette section pour Hobbies */}
           <div className="lg:col-span-3">
             <Hobbies />
           </div>
+
+         
         </div>
       </main>
       </>
@@ -97,10 +95,7 @@ const HomePage: React.FC = async () => {
             <Technologies />
           </div>
 
-          {/* Timeline - Spans full width */}
-          <div className="lg:col-span-3">
-            <Timeline />
-          </div>
+         
 
           {/* Latest Posts - Show error state */}
           <div className="lg:col-span-2">

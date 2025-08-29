@@ -13,199 +13,111 @@ interface TimelineItem {
 const educationItems: TimelineItem[] = [
   {
     type: 'education',
-    title: 'Associate\'s degree, Computer Science',
-    organization: 'University of the People',
-    date: 'Mar 2024 - May 2026',
-    description: 'Comprehensive associate\'s program in Computer Science focusing on software development and computer systems. Maintained a GPA of 3.52 while gaining proficiency in web development and core CS fundamentals.',
-    skills: ['JavaScript', 'React', 'Python', 'SQL', 'Algebra']
+    title: 'Master Intelligence Artificielle',
+    organization: 'Avignon Université',
+    date: '2022 - 2024',
+    location: 'France',
+    description: 'Formation approfondie en Intelligence Artificielle, Machine Learning et Deep Learning. Spécialisation en architectures avancées de réseaux de neurones, traitement du langage naturel et vision par ordinateur.',
+    skills: ['Deep Learning', 'NLP', 'Computer Vision', 'PyTorch', 'TensorFlow', 'Reinforcement Learning']
   },
   {
     type: 'education',
-    title: 'Diploma in Data Science',
-    organization: 'ExploreAI Academy',
-    date: 'May 2023 - Jul 2024',
-    description:
-        'In-depth data science training focused on data visualization, Python programming, machine learning, and professional development. Emphasizes both technical and soft skills to prepare for real-world data roles and interviews.',
-    skills: [
-      'Python',
-      'Statistics',
-      'Power BI',
-      'Excel',
-      'Tableau',
-      'Problem Solving',
-      'Mind Mapping',
-      'Skill Development'
-    ]
+    title: 'Diplôme Ingénieur Big Data & Analytics',
+    organization: 'ENSA - École Nationale des Sciences Appliquées',
+    date: '2019 - 2022',
+    location: 'Maroc',
+    description: 'Formation d\'ingénieur en Big Data et Analytics avec focus sur les technologies distribuées, l\'analyse de données massives et les systèmes de recommandation.',
+    skills: ['Big Data', 'Apache Spark', 'Hadoop', 'Scala', 'Data Mining', 'Analytics', 'Distributed Systems']
   },
   {
     type: 'education',
-    title: 'AI Programming with Python Nanodegree',
-    organization: 'Udacity',
-    date: 'Oct 2023 - Feb 2024',
-    description: 'Specialized program in Artificial Intelligence focused on foundational Python programming, NumPy, pandas, and building simple neural networks.',
-    skills: ['Python']
-  },
-  {
-    type: 'education',
-    title: 'Diploma in Graphic Design',
-    organization: 'Ecole Privée',
-    date: 'Oct 2013 - Jul 2015',
-    description:
-        'Formal training in graphic design and branding. Focused on creative software tools and visual communication principles.',
-    skills: ['Design', 'Adobe Photoshop', 'Adobe Illustrator', 'Branding']
-  },
-  {
-    type: 'education',
-    title: 'McKinsey Forward Program',
-    organization: 'McKinsey & Company',
-    date: 'Issued Dec 2024',
-    description: 'Leadership and problem-solving skills for young professionals in the digital age.',
-    skills: []
-  },
-  {
-    type: 'education',
-    title: 'Machine Learning Fundamentals',
-    organization: 'Udacity',
-    date: 'Issued Apr 2024',
-    description: 'Explored ML, NLP, deep learning, and AWS Lambda.',
-    skills: ['Machine Learning', 'Natural Language Processing (NLP)', 'Deep Learning', 'AWS Lambda']
-  },
-  {
-    type: 'education',
-    title: 'AWS Machine Learning Fundamentals Nanodegree',
-    organization: 'Udacity',
-    date: 'Issued Apr 2024',
-    description: 'Completed AWS ML Nanodegree through scholarship program.',
-    skills: ['Amazon Web Services (AWS)', 'Artificial Intelligence (AI)', 'Python', 'Machine Learning', 'Artificial Neural Networks', 'Computer Vision', 'CNNs', 'AWS SageMaker']
-  },
-  {
-    type: 'education',
-    title: 'AI Programming with Python',
-    organization: 'Udacity',
-    date: 'Issued Nov 2023',
-    description: 'Python, data analysis, visualization, wrangling, and neural networks.',
-    skills: ['Python', 'Data Analysis', 'Data Visualization', 'Data Wrangling', 'Neural Networks']
-  },
-  {
-    type: 'education',
-    title: 'Data Strategy',
-    organization: '365 Data Science',
-    date: 'Issued Nov 2022',
-    description: 'Understanding of strategic roles and planning in data-driven organizations.',
-    skills: []
-  },
-  {
-    type: 'education',
-    title: 'Google Business Intelligence Certificate',
-    organization: 'Coursera',
-    date: 'Issued Sep 2023 - Expired Nov 2023',
-    description: 'Training in BI using Excel, Tableau, and analytics fundamentals.',
-    skills: ['Microsoft Excel', 'Data Analysis', 'Tableau', 'Business Analysis', 'Business Analytics']
+    title: 'DEUST Mathématiques, Informatique, Physique',
+    organization: 'FST - Faculté des Sciences et Techniques',
+    date: '2017 - 2019',
+    location: 'Maroc',
+    description: 'Formation fondamentale en mathématiques appliquées, informatique et physique. Base solide pour les études d\'ingénieur en sciences et technologies.',
+    skills: ['Mathématiques', 'Statistiques', 'Programmation', 'Algorithmes', 'Physique']
   }
-
 ];
 
 const experienceItems: TimelineItem[] = [
   {
     type: 'experience',
-    title: 'Data Scientist',
-    organization: 'Yma Digital',
-    date: 'Jan 2022 - Present · 3 years 5 months',
-    location: 'Casablanca-Settat, Morocco · Remote',
-    description: 'Constructed algorithms using statistical methods to analyze large datasets and deliver business insights using Python and Power BI.',
-    skills: ['Python', 'Power BI', 'SQL', 'Analytics', 'Business Analysis', 'Market Research', 'NLP', 'TensorFlow', 'Machine Learning']
+    title: 'Ingénieur Intelligence Artificielle',
+    organization: 'Aix-Marseille Université – UAR HIPE Human Lab',
+    date: 'Janv. 2025 - Présent',
+    location: 'Marseille, France',
+    description: 'Développement de modèles LLM/VLM multimodaux pour l\'analyse de données cliniques (texte + image). Implémentation de systèmes multi-agents avec MCP (Model Context Protocol) et A2A (Agent2Agent) pour l\'intégration sécurisée des données.',
+    skills: ['Python', 'PyTorch', 'VLM', 'MCP', 'A2A', 'LangChain', 'Multimodal AI', 'Clinical Data', 'MLOps']
   },
   {
     type: 'experience',
-    title: 'Software Engineer (Internship)',
-    organization: 'alx_africa',
-    date: 'Jun 2023 - Jun 2024 · 1 year 1 month',
-    location: 'Casablanca-Settat, Morocco · Hybrid',
-    description: 'Completed intensive software engineering training covering front-end, back-end, DevOps, and mobile development roles, with 70 hours/week.',
-    skills: ['React.js', 'Flask', 'Python', 'JavaScript', 'SQL', 'Git', 'C', 'Emacs', 'GitHub']
+    title: 'Ingénieur IA – Alternance Master',
+    organization: 'Enedis',
+    date: 'Sept. 2022 - Sept. 2024 · 2 ans',
+    location: 'France',
+    description: 'Développement d\'un ChatGPT interne avec technologie RAG pour automatiser les processus et optimiser l\'accès à l\'information du personnel. Fine-tuning de LLMs (BERT, LoRA, RLHF) pour la prédiction des interventions et l\'amélioration du support interne.',
+    skills: ['Python', 'RAG', 'BERT', 'LoRA', 'RLHF', 'LLM', 'Vector Databases', 'Docker', 'MLOps', 'Time Series']
   },
   {
     type: 'experience',
-    title: 'Data Analyst Intern',
-    organization: 'MeriSKILL',
-    date: 'Sep 2023 - Oct 2023 · 2 months',
-    location: 'Noida, India · Remote',
-    description: 'Performed data analysis and visualization using Power BI and Excel. Applied strategic thinking to draw insights.',
-    skills: ['Power BI', 'Excel', 'Python', 'Strategic Thinking']
-  },
-  {
-    type: 'experience',
-    title: 'WordPress Developer',
-    organization: 'Virtually MC',
-    date: 'May 2022 - Aug 2023 · 1 year 4 months',
-    location: 'Monaco · Remote',
-    description: 'Developed WordPress websites using HTML5, CSS3, JS, and PHP. Implemented SEO strategies and ensured cross-browser compatibility.',
-    skills: ['WordPress', 'HTML', 'CSS', 'PHP', 'SEO', 'CRM', 'UX/UI']
-  },
-  {
-    type: 'experience',
-    title: 'Senior Graphic Designer',
-    organization: 'Ennova Group Inc',
-    date: 'May 2024 - Sep 2024 · 5 months',
-    location: 'Casablanca-Settat, Morocco · On-site',
-    description: 'Contributed to B2B marketing strategy and brand awareness through visual content creation and social media materials.',
-    skills: ['Adobe InDesign', 'Photoshop', 'Illustrator', 'Premiere Pro', 'SEO', 'Agile Methodologies']
-  },
-  {
-    type: 'experience',
-    title: 'Senior Graphic Designer',
-    organization: 'BTOBExchange',
-    date: 'May 2024 - Sep 2024 · 5 months',
-    location: 'Casablanca-Settat, Morocco · On-site',
-    description: 'Created multimedia content for branding and marketing initiatives, contributed to SEO and video production strategies.',
-    skills: ['Video Editing', 'SEO', 'Strategic Communication', 'Social Media', 'Illustrator', 'Premiere Pro']
-  },
-  {
-    type: 'experience',
-    title: 'Senior Graphic Designer',
-    organization: 'COCOFIELD',
-    date: 'Aug 2021 - Nov 2021 · 4 months',
-    location: 'Casablanca, Morocco',
-    description: 'Led a design team and increased online engagement by 15% through compelling visual content.',
-    skills: ['Design', 'Branding', 'Adobe Creative Suite', 'Video Production', 'Web Design']
-  },
-  {
-    type: 'experience',
-    title: 'Social Media Designer',
-    organization: 'Hello',
-    date: 'May 2021 - Nov 2021 · 7 months',
-    location: 'Casablanca, Morocco',
-    description: 'Created social media content, increasing engagement by 30%. Analyzed trends and adapted visuals accordingly.',
-    skills: ['Social Media', 'Branding', 'Photoshop', 'Graphic Design']
-  },
-  {
-    type: 'experience',
-    title: 'Art Director',
-    organization: 'Premium Prestige Tours',
-    date: 'Jan 2020 - Apr 2021 · 1 year 4 months',
-    location: 'Casablanca, Morocco',
-    description: 'Oversaw visual identity, branding, and digital campaigns using analytics and creative tools.',
-    skills: ['Google Analytics', 'Branding', 'Design', 'Photoshop']
+    title: 'Ingénieur Data Science – Stage',
+    organization: 'AFD.TECH',
+    date: 'Fév. 2022 - Août 2022 · 6 mois',
+    location: 'Maroc',
+    description: 'Détection et classification d\'anomalies réseau via ML et analyses prédictives. Automatisation de l\'étiquetage et amélioration de la QoS réseau. Développement de modèles de classification pour l\'optimisation des performances réseau.',
+    skills: ['Python', 'Scikit-learn', 'Pandas', 'Machine Learning', 'Network Analytics', 'Classification', 'Data Preprocessing']
   }
 ];
+
+const certificationItems: TimelineItem[] = [
+  {
+    type: 'education',
+    title: 'AWS Certified Solutions Architect',
+    organization: 'Amazon Web Services',
+    date: 'Délivré 2023',
+    description: 'Certification en architecture cloud et déploiement de solutions scalables sur AWS.',
+    skills: ['AWS', 'Cloud Architecture', 'Scalability', 'DevOps']
+  },
+  {
+    type: 'education',
+    title: 'TensorFlow Developer Certificate',
+    organization: 'Google',
+    date: 'Délivré 2023',
+    description: 'Certification en développement d\'applications ML avec TensorFlow et déploiement de modèles.',
+    skills: ['TensorFlow', 'Machine Learning', 'Deep Learning', 'Model Deployment']
+  },
+  {
+    type: 'education',
+    title: 'Kubernetes Certified Application Developer',
+    organization: 'CNCF',
+    date: 'Délivré 2023',
+    description: 'Certification en développement d\'applications cloud-native et orchestration de conteneurs.',
+    skills: ['Kubernetes', 'Docker', 'Container Orchestration', 'Cloud Native']
+  }
+];
+
 const TimelineItem: React.FC<{ item: TimelineItem }> = ({ item }) => (
   <div className="mb-8 relative">
     <div className="absolute top-0 left-0 w-2 h-full bg-gray-200 dark:bg-gray-700" />
-    <div className="ml-6 p-4 bg-white dark:bg-gray-800 rounded-lg shadow-md">
-      <div className="absolute left-0 top-4 w-6 h-6 bg-orange-500 rounded-full border-4 border-white dark:border-gray-800" />
-      <h3 className="text-lg font-medium text-gray-900 dark:text-white">{item.title}</h3>
-      <p className="text-sm text-gray-600 dark:text-gray-400">{item.organization}</p>
+    <div className="ml-6 p-4 bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-100 dark:border-gray-700">
+      <div className="absolute left-0 top-4 w-6 h-6 bg-slate-600 dark:bg-slate-400 rounded-full border-4 border-white dark:border-gray-800" />
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{item.title}</h3>
+      <p className="text-sm font-medium text-slate-600 dark:text-slate-400">{item.organization}</p>
       <p className="text-sm text-gray-500 dark:text-gray-500">{item.date}</p>
       {item.location && (
-        <p className="text-sm text-gray-500 dark:text-gray-500">{item.location}</p>
+        <p className="text-sm text-gray-500 dark:text-gray-500 flex items-center">
+          <span className="mr-1">📍</span>
+          {item.location}
+        </p>
       )}
       {item.description && (
-        <p className="mt-2 text-sm text-gray-700 dark:text-gray-300">{item.description}</p>
+        <p className="mt-3 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{item.description}</p>
       )}
-      {item.skills && (
-        <div className="mt-2 flex flex-wrap gap-2">
+      {item.skills && item.skills.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-2">
           {item.skills.map((skill, index) => (
-            <span key={index} className="px-2 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300">
+            <span key={index} className="px-2 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-600">
               {skill}
             </span>
           ))}
@@ -217,18 +129,33 @@ const TimelineItem: React.FC<{ item: TimelineItem }> = ({ item }) => (
 
 const Timeline: React.FC = () => {
   return (
-    <div className="max-w-7xl mx-auto p-4 bg-[#F8FAFC] dark:bg-[#151B28] rounded-lg shadow">
-      <h1 className="text-3xl font-bold mb-6 text-center text-gray-900 dark:text-white">Timeline</h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div className="max-w-7xl mx-auto p-6 bg-[#F8FAFC] dark:bg-[#151B28] rounded-lg shadow-sm">
+      <h1 className="text-3xl font-bold mb-8 text-center text-gray-900 dark:text-white">Parcours Professionnel</h1>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div>
-          <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Experience</h2>
+          <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white flex items-center">
+            <span className="mr-2">💼</span>
+            Expérience
+          </h2>
           {experienceItems.map((item, index) => (
             <TimelineItem key={index} item={item} />
           ))}
         </div>
         <div>
-          <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Education</h2>
+          <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white flex items-center">
+            <span className="mr-2">🎓</span>
+            Formation
+          </h2>
           {educationItems.map((item, index) => (
+            <TimelineItem key={index} item={item} />
+          ))}
+        </div>
+        <div>
+          <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white flex items-center">
+            <span className="mr-2">🏆</span>
+            Certifications
+          </h2>
+          {certificationItems.map((item, index) => (
             <TimelineItem key={index} item={item} />
           ))}
         </div>

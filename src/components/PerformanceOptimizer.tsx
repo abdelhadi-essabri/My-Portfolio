@@ -14,9 +14,9 @@ export default function PerformanceOptimizer({
   preconnectDomains = [],
   dnsPrefetch = [],
 }: PerformanceOptimizerProps) {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hafida-belayd.netlify.app';
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://abdelhadi-essabri.netlify.app';
 
-  return (
+return (
     <Head>
       {/* Preconnect to external domains for faster loading */}
       {preconnectDomains.map((domain, index) => (
@@ -72,7 +72,7 @@ export default function PerformanceOptimizer({
       <meta name="theme-color" content="#f97316" />
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-      <meta name="apple-mobile-web-app-title" content="Hafida Portfolio" />
+      <meta name="apple-mobile-web-app-title" content="Abdelhadi Portfolio" />
       <meta name="mobile-web-app-capable" content="yes" />
       <meta name="msapplication-TileColor" content="#f97316" />
       <meta name="msapplication-tap-highlight" content="no" />

@@ -1,4 +1,4 @@
-# 🌟 Hafida Belayd - Professional Portfolio
+# 🌟 Abdelhadi Essabri - Professional Portfolio
 
 A modern, AI-powered portfolio website showcasing expertise in Data Science, Creative Design, and Web Development.
 
@@ -72,7 +72,7 @@ GITHUB_TOKEN=your_github_token
 
 ```bash
 # Clone the repository
-git clone https://github.com/hafidaso/My-Portfolio.git
+git clone https://github.com/abdelhadi-essabri/My-Portfolio.git
 cd My-Portfolio
 
 # Install dependencies
@@ -156,17 +156,13 @@ The portfolio supports any platform that can host Next.js applications.
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/hafidaso/My-Portfolio/issues).
-
 ## 📞 Contact
 
-- **Email**: [hafidabelaidagnaoui@gmail.com](mailto:hafidabelaidagnaoui@gmail.com)
-- **LinkedIn**: [hafida-belayd](https://www.linkedin.com/in/hafida-belayd)
-- **Portfolio**: [hafida-belayd.netlify.app](https://hafida-belayd.netlify.app)
-- **GitHub**: [hafidaso](https://github.com/hafidaso)
+- **Email**: [essabriabdelhadi28@gmail.com](mailto:essabriabdelhadi28@gmail.com)
+- **LinkedIn**: [hafida-belayd](https://www.linkedin.com/in/abdelhadi-essabri)
+- **Portfolio**: [abdelhadi-essabri.netlify.app](https://abdelhadi-essabri.netlify.app)
+- **GitHub**: [hafidaso](https://github.com/abdelhadi-essabri)
 
 ---
-**Built with ❤️ by Hafida Belayd** - Empowering businesses through data, design, and technology.
+**Built with by Abdelhadi Essabri** - Empowering businesses through data, design, and technology.
 ⭐ **Star this repository if you found it helpful!**

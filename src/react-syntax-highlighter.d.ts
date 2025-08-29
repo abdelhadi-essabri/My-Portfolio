@@ -10,5 +10,5 @@ declare module 'react-syntax-highlighter' {
 }
 
 declare module 'react-syntax-highlighter/dist/cjs/styles/prism' {
-  export const tomorrow: any;
+  export const tomorrow: any; 
 }

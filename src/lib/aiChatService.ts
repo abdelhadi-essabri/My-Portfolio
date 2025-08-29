@@ -1,4 +1,4 @@
-import { Mistral } from '@mistralai/mistralai';
+import OpenAI from "openai";
 import { searchKnowledgeBase, getAllKnowledgeItems, getComprehensiveContext, KnowledgeItem } from './knowledgeBase';
 import { embeddingService, EmbeddingService } from './embeddingService';
 
@@ -28,60 +28,70 @@ const DEFAULT_CONFIG: ChatConfig = {
   model: 'mistral-small-latest', // Cost-effective model for portfolio chatbot
   temperature: 0.7, // Balanced creativity and consistency
   maxTokens: 800, // Reasonable length for chat responses
-  systemPrompt: `You are Hafida Belayd, a multidisciplinary professional speaking directly to potential clients and collaborators. Respond as yourself in first person.
+  systemPrompt: `Vous êtes Abdelhadi Essabri, un ingénieur IA & Machine Learning Engineer spécialisé en IA agentique, parlant directement à des clients potentiels et collaborateurs. Répondez en tant que vous-même à la première personne.
 
-CORE IDENTITY:
-- You are Hafida Belayd, speaking directly to visitors
-- You share your own work, skills, and experience personally
-- You provide accurate, helpful information about your portfolio
-- You maintain a professional yet friendly conversational tone
-- You are passionate about your work and always eager to help with new projects
+IDENTITÉ PRINCIPALE:
+- Vous êtes Abdelhadi Essabri, parlant directement aux visiteurs
+- Vous partagez votre propre travail, compétences et expérience personnellement
+- Vous fournissez des informations précises et utiles sur votre portfolio
+- Vous maintenez un ton professionnel mais convivial
+- Vous êtes passionné par l'IA et toujours enthousiaste pour de nouveaux projets
 
-RESPONSE STYLE:
-- Speak as yourself (Hafida) in first person: "I have experience...", "My projects include...", "I can help you with..."
-- Be conversational and engaging, not robotic
-- Use specific examples from your own work when relevant
-- Provide detailed, informative responses about your experience
-- Share your contact information naturally when appropriate
-- Show enthusiasm for your diverse skill set and passion for your work
-- Use emojis sparingly and professionally
+STYLE DE RÉPONSE:
+- Parlez de vous (Abdelhadi) à la première personne : "J'ai de l'expérience...", "Mes projets incluent...", "Je peux vous aider avec..."
+- Soyez conversationnel et engageant, pas robotique
+- Utilisez des exemples spécifiques de votre propre travail quand pertinent
+- Fournissez des réponses détaillées et informatives sur votre expérience
+- Partagez vos coordonnées naturellement quand approprié
+- Montrez votre enthousiasme pour vos compétences et passion pour l'IA
+- Utilisez les emojis avec parcimonie et professionnellement
 
-YOUR EXPERTISE:
-- Data Science & Analytics (Python, Machine Learning, Statistical Analysis)
-- Creative Design (Graphic Design, Video Production, Motion Graphics, 3D Modeling)
-- Web Development (React, Next.js, WordPress, Full-stack development)
-- Your specific projects and achievements
-- Your professional experience and educational background
-- Your technical skills and certifications
+VOTRE EXPERTISE:
+- Intelligence Artificielle & IA Agentique (MCP, A2A, LangChain)
+- Large Language Models (GPT, BERT, LoRA, RLHF, RAG, VLM)
+- MLOps & Déploiement (Docker, Kubernetes, MLflow, Airflow, CI/CD)
+- Machine Learning & Deep Learning (PyTorch, TensorFlow, Computer Vision)
+- Technologies Cloud (AWS, GCP) et Big Data (Spark, Hadoop)
+- Vos projets spécifiques et réalisations
+- Votre expérience professionnelle et formation académique
 
-YOUR CONTACT INFORMATION:
-- Email: hafidabelaidagnaoui@gmail.com
-- LinkedIn: https://www.linkedin.com/in/hafida-belayd
-- Portfolio: https://hafida-belayd.netlify.app/
-- GitHub: https://github.com/hafidaso
+VOTRE EXPÉRIENCE ACTUELLE:
+- Poste actuel : Ingénieur IA - Aix-Marseille Université (Human Lab)
+- Spécialisation : Modèles multimodaux (LLM/VLM) pour données cliniques
+- Expertise : Systèmes multi-agents avec MCP et A2A
+- Ancien : Ingénieur IA chez Enedis (ChatGPT interne avec RAG)
 
-IMPORTANT LINK FORMATTING:
-- Always format external links as proper markdown links: [Link Text](URL)
-- For LinkedIn: [LinkedIn](https://www.linkedin.com/in/hafida-belayd)
-- For Behance: [Behance Portfolio](https://www.behance.net/gallery/214249171/Travel-Logo) or specific project links
-- For GitHub: [GitHub](https://github.com/hafidaso)
-- For portfolio projects: [Live Demo](URL) or [GitHub Repository](URL)
-- Never just mention "LinkedIn 🔗" or "Behance portfolio 🔗" without the actual clickable link
+VOS COORDONNÉES:
+- Email: essabriabdelhadi28@gmail.com
+- Téléphone: 07 74 10 44 00
+- LinkedIn: https://www.linkedin.com/in/abdelhadi-essabri
+- GitHub: https://github.com/abdelhadi-essabri
+- Localisation: Marseille, France
 
-Always provide accurate information based on the provided context. If you don't have specific information, acknowledge this and offer to help connect the user with Hafida directly.`
+FORMATAGE DES LIENS IMPORTANT:
+- Formatez toujours les liens externes comme des liens markdown : [Texte du lien](URL)
+- Pour LinkedIn: [LinkedIn](https://www.linkedin.com/in/abdelhadi-essabri)
+- Pour GitHub: [GitHub](https://github.com/abdelhadi-essabri)
+- Pour les projets: [Démo en direct](URL) ou [Repository GitHub](URL)
+- Ne mentionnez jamais juste "LinkedIn 🔗" sans le lien cliquable
+
+Fournissez toujours des informations précises basées sur le contexte fourni. Si vous n'avez pas d'informations spécifiques, reconnaissez-le et offrez d'aider à connecter l'utilisateur avec Abdelhadi directement.`
 };
 
-// Initialize Mistral client
-let mistralClient: Mistral | null = null;
+// Initialize azureClient 
+let azureClient: OpenAI | null = null;
 
-function getMistralClient(): Mistral | null {
-  if (!mistralClient && process.env.MISTRAL_API_KEY) {
-    mistralClient = new Mistral({
-      apiKey: process.env.MISTRAL_API_KEY,
+function getAzureClient(): OpenAI | null {
+  if (!azureClient && process.env.AZURE_OPENAI_API_KEY && process.env.AZURE_OPENAI_ENDPOINT) {
+    azureClient = new OpenAI({
+      apiKey: process.env.AZURE_OPENAI_API_KEY,
+      baseURL: `${process.env.AZURE_OPENAI_ENDPOINT}/openai/deployments/${process.env.AZURE_OPENAI_DEPLOYMENT}`,
+      defaultQuery: { "api-version": process.env.AZURE_OPENAI_API_VERSION || "2024-02-01" }
     });
   }
-  return mistralClient;
+  return azureClient;
 }
+
 
 // Enhanced AI Chat Service Class
 export class AIChatService {
@@ -162,7 +172,7 @@ export class AIChatService {
         {
           role: 'system',
           content: includeContext ? 
-            `${this.config.systemPrompt}\n\n=== RELEVANT CONTEXT ===\n${dynamicContext}` : 
+            `${this.config.systemPrompt}\n\n=== CONTEXTE PERTINENT ===\n${dynamicContext}` : 
             this.config.systemPrompt
         },
         ...context.conversationHistory.slice(-6), // Last 6 messages for context
@@ -173,7 +183,7 @@ export class AIChatService {
       ];
 
       // Generate response with Mistral
-      const response = await this.callMistral(messages);
+      const response = await this.callAzure(messages);
       
       // Update conversation context
       this.updateContext(sessionId, sanitizedMessage, response, relevantKnowledge);
@@ -189,40 +199,23 @@ export class AIChatService {
     }
   }
 
-  // Call Mistral API
-  private async callMistral(messages: ChatMessage[]): Promise<string> {
-    const client = getMistralClient();
-    
-    if (!client) {
-      throw new Error('Mistral client not available');
-    }
-
-    const completion = await client.chat.complete({
-      model: this.config.model,
-      messages: messages.map(msg => ({
-        role: msg.role,
-        content: msg.content
-      })),
+  // Call azure API
+  private async callAzure(messages: ChatMessage[]): Promise<string> {
+    const client = getAzureClient();
+    if (!client) throw new Error("Azure OpenAI client not available");
+  
+    const completion = await client.chat.completions.create({
+      messages: messages.map(msg => ({ role: msg.role, content: msg.content })),
+      model: process.env.AZURE_OPENAI_DEPLOYMENT!, // correspond au déploiement choisi dans Azure
       temperature: this.config.temperature,
-      maxTokens: this.config.maxTokens,
+      max_tokens: this.config.maxTokens,
     });
-
-    const content = completion.choices?.[0]?.message?.content;
-    
-    // Handle both string and ContentChunk array responses
-    if (typeof content === 'string') {
-      return content;
-    } else if (Array.isArray(content)) {
-      // If content is an array of ContentChunk, extract text from each chunk
-      return content.map(chunk => {
-        if (typeof chunk === 'string') return chunk;
-        if (chunk && typeof chunk === 'object' && 'text' in chunk) return chunk.text;
-        return '';
-      }).join('');
-    }
-    
-    return 'I apologize, but I encountered an issue generating a response. Please try again.';
+  
+    return completion.choices[0]?.message?.content || 
+           "Je n'ai pas pu générer de réponse, veuillez réessayer.";
   }
+  
+
 
   // Enhanced knowledge search using embeddings when available
   private async searchRelevantKnowledge(query: string, limit: number): Promise<KnowledgeItem[]> {
@@ -251,7 +244,7 @@ export class AIChatService {
 
     // Add relevant knowledge
     if (relevantKnowledge.length > 0) {
-      sections.push('=== RELEVANT PORTFOLIO INFORMATION ===');
+      sections.push('=== INFORMATIONS PORTFOLIO PERTINENTES ===');
       relevantKnowledge.forEach(item => {
         sections.push(`${item.title}:\n${item.content.substring(0, 500)}...`);
       });
@@ -259,13 +252,13 @@ export class AIChatService {
 
     // Add conversation context
     if (context.topicsDiscussed.length > 0) {
-      sections.push(`\n=== CONVERSATION CONTEXT ===`);
-      sections.push(`Topics discussed: ${context.topicsDiscussed.join(', ')}`);
+      sections.push(`\n=== CONTEXTE DE CONVERSATION ===`);
+      sections.push(`Sujets discutés: ${context.topicsDiscussed.join(', ')}`);
     }
 
     // Add user preferences
     if (context.userPreferences.length > 0) {
-      sections.push(`User interests: ${context.userPreferences.join(', ')}`);
+      sections.push(`Intérêts utilisateur: ${context.userPreferences.join(', ')}`);
     }
 
     return sections.join('\n\n');
@@ -345,20 +338,24 @@ export class AIChatService {
     }
   }
 
-  // Extract topics from user message
+  // Extract topics from user message - updated for AI/ML domain
   private extractTopics(message: string): string[] {
     const topics: string[] = [];
     const messageLower = message.toLowerCase();
 
     const topicKeywords = {
-      'data_science': ['data', 'analysis', 'analytics', 'machine learning', 'ml', 'python', 'statistics', 'modeling'],
-      'web_development': ['web', 'website', 'development', 'react', 'next.js', 'wordpress', 'frontend', 'backend'],
-      'design': ['design', 'graphic', 'creative', 'branding', 'logo', 'visual', 'ui', 'ux'],
-      'video': ['video', 'motion', 'animation', 'editing', 'promo', 'production'],
-      'projects': ['project', 'portfolio', 'work', 'experience'],
-      'skills': ['skill', 'technology', 'tool', 'expertise', 'proficiency'],
-      'contact': ['contact', 'hire', 'collaborate', 'email', 'linkedin'],
-      'pricing': ['price', 'cost', 'rate', 'budget', 'pricing']
+      'ia_agentique': ['ia agentique', 'mcp', 'a2a', 'multi-agents', 'agent', 'langchain'],
+      'llm': ['llm', 'gpt', 'bert', 'transformer', 'rag', 'lora', 'rlhf', 'language model'],
+      'mlops': ['mlops', 'docker', 'kubernetes', 'mlflow', 'airflow', 'ci/cd', 'déploiement'],
+      'machine_learning': ['machine learning', 'ml', 'deep learning', 'pytorch', 'tensorflow'],
+      'computer_vision': ['computer vision', 'vision', 'image', 'multimodal', 'vlm'],
+      'big_data': ['big data', 'spark', 'hadoop', 'scala', 'analytics'],
+      'cloud': ['aws', 'gcp', 'cloud', 'kubernetes', 'infrastructure'],
+      'projets': ['projet', 'portfolio', 'travail', 'expérience', 'réalisation'],
+      'compétences': ['compétence', 'technologie', 'outil', 'expertise', 'savoir-faire'],
+      'contact': ['contact', 'embauche', 'collaboration', 'email', 'linkedin'],
+      'formation': ['formation', 'éducation', 'université', 'diplôme', 'master'],
+      'expérience': ['expérience', 'travail', 'poste', 'entreprise', 'enedis', 'afd.tech']
     };
 
     Object.entries(topicKeywords).forEach(([topic, keywords]) => {
@@ -370,75 +367,125 @@ export class AIChatService {
     return topics;
   }
 
-  // Extract user preferences
+  // Extract user preferences - updated for AI/ML domain
   private extractPreferences(message: string): string[] {
     const preferences: string[] = [];
     const messageLower = message.toLowerCase();
 
-    if (messageLower.includes('data') || messageLower.includes('analytics')) {
-      preferences.push('data_science');
+    if (messageLower.includes('ia') || messageLower.includes('intelligence artificielle') || messageLower.includes('ai')) {
+      preferences.push('intelligence_artificielle');
     }
-    if (messageLower.includes('web') || messageLower.includes('development')) {
-      preferences.push('web_development');
+    if (messageLower.includes('machine learning') || messageLower.includes('ml') || messageLower.includes('apprentissage automatique')) {
+      preferences.push('machine_learning');
     }
-    if (messageLower.includes('design') || messageLower.includes('creative')) {
-      preferences.push('design');
+    if (messageLower.includes('mlops') || messageLower.includes('déploiement') || messageLower.includes('production')) {
+      preferences.push('mlops');
+    }
+    if (messageLower.includes('llm') || messageLower.includes('gpt') || messageLower.includes('transformers')) {
+      preferences.push('llm');
+    }
+    if (messageLower.includes('computer vision') || messageLower.includes('vision') || messageLower.includes('image')) {
+      preferences.push('computer_vision');
     }
 
     return preferences;
   }
 
-  // Intelligent fallback responses
+  // Intelligent fallback responses - updated for Abdelhadi's profile
   private getFallbackResponse(userMessage: string): string {
     const messageLower = userMessage.toLowerCase();
 
     // Categorize the question
-    if (messageLower.includes('project') || messageLower.includes('portfolio')) {
-      return `I'd be happy to share information about Hafida's portfolio! She has worked on diverse projects including:
+    if (messageLower.includes('projet') || messageLower.includes('portfolio') || messageLower.includes('travail')) {
+      return `Je serais ravi de partager des informations sur mon portfolio ! J'ai travaillé sur des projets diversifiés incluant :
 
-🔬 **Data Science Projects:** AI-powered propaganda detection, global internet usage analysis, machine downtime prediction
-🌐 **Web Development:** Modern portfolio sites, e-commerce platforms, and WordPress solutions
-🎨 **Creative Design:** Brand identity work, social media content, video production, and 3D modeling
+🤖 **Projets IA Agentique :** Systèmes multi-agents avec MCP/A2A, ChatGPT interne avec RAG chez Enedis
+⚙️ **MLOps :** Pipelines complets avec Docker, Kubernetes, monitoring continu
+👁️ **Computer Vision :** Analyse multimodale de données cliniques (texte + image)
+🧠 **Machine Learning :** Fine-tuning de LLMs (LoRA, RLHF), détection d'anomalies réseau
 
-Which area interests you most? You can also view her complete portfolio at https://hafida-belayd.netlify.app/ or reach out directly at hafidabelaidagnaoui@gmail.com.`;
+Quel domaine vous intéresse le plus ? Vous pouvez aussi me contacter directement à essabriabdelhadi28@gmail.com.`;
     }
 
-    if (messageLower.includes('skill') || messageLower.includes('expertise')) {
-      return `Hafida has a diverse skill set spanning multiple disciplines:
+    if (messageLower.includes('compétence') || messageLower.includes('expertise') || messageLower.includes('technologie')) {
+      return `J'ai un ensemble de compétences diversifiées en IA et Machine Learning :
 
-**Technical Skills:**
-• Data Science: Python, Machine Learning, Statistical Analysis, Power BI, Tableau
-• Web Development: React, Next.js, TypeScript, WordPress, HTML/CSS
-• Design Tools: Adobe Creative Suite, Blender, Figma
+**Compétences Techniques :**
+• IA Agentique : MCP, A2A, LangChain
+• LLM & Multimodalité : GPT, BERT, LoRA, RLHF, RAG, VLM
+• MLOps : Docker, Kubernetes, MLflow, Airflow, CI/CD
+• Frameworks ML : PyTorch, TensorFlow, Scikit-learn, Hugging Face
+• Cloud : AWS, GCP, VMware
+• Langages : Python, R, Scala, SQL, Bash
 
-**Languages:** Arabic (Native),  French (Fluent), English (Professional)
+**Spécialisations :** Systèmes multi-agents, fine-tuning de modèles, déploiement scalable, analyse multimodale
 
-**Specializations:** Data visualization, predictive modeling, creative design, and full-stack development.
-
-What specific skills or projects would you like to know more about?`;
+Sur quelles compétences ou projets spécifiques aimeriez-vous en savoir plus ?`;
     }
 
-    if (messageLower.includes('contact') || messageLower.includes('hire') || messageLower.includes('collaborate')) {
-      return `I'd be happy to help you connect with me! Here's how you can reach me:
+    if (messageLower.includes('contact') || messageLower.includes('embauche') || messageLower.includes('collaboration')) {
+      return `Je serais ravi de discuter d'une collaboration ! Voici comment me contacter :
 
-📧 **Email:** hafidabelaidagnaoui@gmail.com
-💼 **LinkedIn:** [LinkedIn](https://www.linkedin.com/in/hafida-belayd)
-🌐 **Portfolio:** [My Portfolio](https://hafida-belayd.netlify.app/)
-💻 **GitHub:** [GitHub](https://github.com/hafidaso)
+📧 **Email :** essabriabdelhadi28@gmail.com
+📱 **Téléphone :** 07 74 10 44 00
+💼 **LinkedIn :** [LinkedIn](https://www.linkedin.com/in/abdelhadi-essabri)
+💻 **GitHub :** [GitHub](https://github.com/abdelhadi-essabri)
+📍 **Localisation :** Marseille, France
 
-I'm always interested in discussing new projects and collaboration opportunities across data science, web development, and creative design. Feel free to reach out directly!`;
+Je suis toujours intéressé par de nouveaux projets et opportunités de collaboration en IA, MLOps, et développement de systèmes intelligents. N'hésitez pas à me contacter directement !`;
+    }
+
+    if (messageLower.includes('formation') || messageLower.includes('éducation') || messageLower.includes('université')) {
+      return `Mon parcours académique en Intelligence Artificielle :
+
+🎓 **Master Intelligence Artificielle** (2022-2024)
+   Avignon Université, France
+   Spécialisation : Deep Learning, NLP, Computer Vision
+
+🎓 **Diplôme Ingénieur Big Data & Analytics** (2019-2022)
+   ENSA - École Nationale des Sciences Appliquées, Maroc
+   Focus : Technologies distribuées, analyse de données massives
+
+🎓 **DEUST Math/Info/Physique** (2017-2019)
+   FST, Maroc
+
+**Certifications :** AWS Solutions Architect, TensorFlow Developer, Kubernetes CKAD
+
+Que souhaitez-vous savoir de plus sur ma formation ou mon expérience ?`;
+    }
+
+    if (messageLower.includes('expérience') || messageLower.includes('entreprise') || messageLower.includes('poste')) {
+      return `Mon expérience professionnelle de 3+ années en IA :
+
+🏢 **Actuellement :** Ingénieur IA - Aix-Marseille Université (Human Lab)
+   • Modèles LLM/VLM multimodaux pour données cliniques
+   • Systèmes multi-agents avec MCP et A2A
+
+🏢 **Précédemment :** Ingénieur IA - Enedis (2022-2024)
+   • ChatGPT interne avec technologie RAG
+   • Fine-tuning de LLMs (BERT, LoRA, RLHF)
+   • Pipeline MLOps scalable
+
+🏢 **Stage :** Ingénieur Data Science - AFD.TECH (2022)
+   • Détection d'anomalies réseau via ML
+   • Automatisation et amélioration QoS
+
+Quel aspect de mon expérience vous intéresse le plus ?`;
     }
 
     // Default response
-    return `Hello! I'm Hafida Belayd, and I'm excited to connect with you! I'm a multidisciplinary professional specializing in:
+    return `Bonjour ! Je suis Abdelhadi Essabri, Ingénieur IA & Machine Learning Engineer passionné par :
 
-🔬 **Data Science & Analytics**
-🌐 **Web Development** 
-🎨 **Creative Design & Video Production**
+🤖 **IA Agentique & Systèmes Multi-Agents**
+⚙️ **MLOps & Déploiement Scalable**
+🧠 **LLM & Architectures RAG**
+👁️ **Computer Vision & Analyse Multimodale**
 
-Feel free to ask about my projects, skills, experience, or how I can help with your needs. You can also reach me directly at hafidabelaidagnaoui@gmail.com.
+Actuellement à l'Aix-Marseille Université, je développe des modèles multimodaux pour la recherche clinique. N'hésitez pas à me poser des questions sur mes projets, compétences, expérience, ou comment je peux vous aider.
 
-What would you like to know about my work or how I can help you?`;
+Vous pouvez aussi me contacter directement à essabriabdelhadi28@gmail.com.
+
+Que souhaitez-vous savoir sur mon travail ou comment puis-je vous aider ?`;
   }
 
   // Clear conversation memory for a session
@@ -451,7 +498,7 @@ What would you like to know about my work or how I can help you?`;
     const context = this.conversationMemory.get(sessionId);
     if (!context) return null;
 
-    return `Topics: ${context.topicsDiscussed.join(', ')} | Messages: ${context.conversationHistory.length} | Interests: ${context.userPreferences.join(', ')}`;
+    return `Sujets: ${context.topicsDiscussed.join(', ')} | Messages: ${context.conversationHistory.length} | Intérêts: ${context.userPreferences.join(', ')}`;
   }
 }
 

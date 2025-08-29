@@ -14,73 +14,83 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: {
-    template: "%s | Hafida Belayd — Data Analyst & AI Specialist",
-    default: "Hafida Belayd — Data Analyst & AI Specialist | Portfolio",
+    template: "%s | Abdelhadi Essabri — Ingénieur IA & Machine Learning",
+    default: "Abdelhadi Essabri — Ingénieur IA & Machine Learning | Portfolio",
   },
-  description: "Hafida Belayd — Data Analyst & AI Specialist. Developer & Designer | Expert in Python, Machine Learning, and Data Visualization. Based in Morocco.",
+  description: "Abdelhadi Essabri — Ingénieur IA & Machine Learning Engineer avec 3 ans d'expérience en IA agentique, LLM avancés, Deep Learning et MLOps. Expert en architectures RAG, fine-tuning de modèles et déploiement scalable.",
   keywords: [
-    "Hafida Belayd",
-    "Data Analyst",
-    "AI Specialist",
-    "Python Developer",
-    "Machine Learning",
-    "Power BI",
-    "Data Science",
-    "Morocco",
-    "Data Visualization",
-    "Artificial Intelligence",
-    "Portfolio",
-    "Data Analysis",
+    "Abdelhadi Essabri",
+    "Ingénieur IA",
     "Machine Learning Engineer",
-    "Data Scientist",
-    "Python Programming",
-    "Statistical Analysis",
-    "Predictive Modeling",
-    "Business Intelligence",
-    "Data Engineering",
-    "Deep Learning"
+    "Intelligence Artificielle",
+    "IA Agentique",
+    "Deep Learning",
+    "MLOps",
+    "LLM",
+    "RAG",
+    "Transformers",
+    "PyTorch",
+    "Python",
+    "MCP",
+    "A2A",
+    "Computer Vision",
+    "NLP",
+    "Marseille",
+    "France",
+    "Portfolio",
+    "Data Science",
+    "Reinforcement Learning",
+    "BERT",
+    "LoRA",
+    "RLHF",
+    "Docker",
+    "Kubernetes",
+    "AWS",
+    "GCP",
+    "Hugging Face"
   ],
-  authors: [{ name: "Hafida Belayd", url: "https://hafida-belayd.netlify.app" }],
-  creator: "Hafida Belayd",
-  publisher: "Hafida Belayd",
+  authors: [{ name: "Abdelhadi Essabri", url: "https://abdelhadi-essabri.netlify.app" }],
+  creator: "Abdelhadi Essabri",
+  publisher: "Abdelhadi Essabri",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
-  metadataBase: new URL('https://hafida-belayd.netlify.app'),
+  metadataBase: new URL('https://abdelhadi-essabri.netlify.app'),
   alternates: {
     canonical: '/',
     languages: {
+      'fr-FR': '/fr-FR',
       'en-US': '/en-US',
     },
   },
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    url: 'https://hafida-belayd.netlify.app',
-    title: 'Hafida Belayd — Data Analyst & AI Specialist',
-    description: 'Hafida Belayd — Data Analyst & AI Specialist. Developer & Designer | Expert in Python, Machine Learning, and Data Visualization. Based in Morocco.',
-    siteName: 'Hafida Belayd Portfolio',
+    locale: 'fr_FR',
+    url: 'https://abdelhadi-essabri.netlify.app',
+    title: 'Abdelhadi Essabri — Ingénieur IA & Machine Learning',
+    description: 'Abdelhadi Essabri — Ingénieur IA & Machine Learning Engineer avec 3 ans d\'expérience en IA agentique, LLM avancés, Deep Learning et MLOps. Expert en architectures RAG et déploiement scalable.',
+    siteName: 'Abdelhadi Essabri Portfolio',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Hafida Belayd — Data Analyst & AI Specialist Portfolio',
+        alt: 'Abdelhadi Essabri — Ingénieur IA & Machine Learning Portfolio',
         type: 'image/png',
       },
     ],
-    countryName: 'Morocco',
-    emails: ['hafidabelaidagnaoui@gmail.com'],
+    countryName: 'France',
+    emails: ['essabriabdelhadi28@gmail.com'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Hafida Belayd — Data Analyst & AI Specialist',
-    description: 'Hafida Belayd — Data Analyst & AI Specialist. Developer & Designer | Expert in Python, Machine Learning, and Data Visualization. Based in Morocco.',
+    title: 'Abdelhadi Essabri — Ingénieur IA & Machine Learning',
+    description: 'Abdelhadi Essabri — Ingénieur IA & Machine Learning Engineer avec 3 ans d\'expérience en IA agentique, LLM avancés, Deep Learning et MLOps.',
     images: ['/og-image.png'],
-    creator: 'hafidaso',
-    site: 'hafidaso',
+    creator: '@abdelhadi_essabri',
+    site: '@abdelhadi_essabri',
   },
   robots: {
     index: true,
@@ -99,10 +109,10 @@ export const metadata: Metadata = {
     yahoo: process.env.YAHOO_VERIFICATION_CODE || '',
   },
   other: {
-    'application-name': 'Hafida Portfolio',
+    'application-name': 'Abdelhadi Portfolio',
     'apple-mobile-web-app-capable': 'yes',
     'apple-mobile-web-app-status-bar-style': 'default',
-    'apple-mobile-web-app-title': 'Hafida Portfolio',
+    'apple-mobile-web-app-title': 'Abdelhadi Portfolio',
     'format-detection': 'telephone=no',
     'mobile-web-app-capable': 'yes',
     'msapplication-config': '/browserconfig.xml',
@@ -127,7 +137,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="fr" suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
         <link rel="manifest" href="/manifest.json" />
@@ -135,9 +145,9 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16x16.png" />
         <link rel="shortcut icon" href="/favicon.ico" />
-        <link rel="canonical" href="https://hafida-belayd.netlify.app" />
-        <link rel="alternate" type="application/rss+xml" title="Hafida Belayd Blog RSS" href="/rss.xml" />
-        <link rel="alternate" type="application/atom+xml" title="Hafida Belayd Blog Atom" href="/atom.xml" />
+        <link rel="canonical" href="https://abdelhadi-essabri.netlify.app" />
+        <link rel="alternate" type="application/rss+xml" title="Abdelhadi Essabri Blog RSS" href="/rss.xml" />
+        <link rel="alternate" type="application/atom+xml" title="Abdelhadi Essabri Blog Atom" href="/atom.xml" />
       </head>
       <body className={`${inter.className} antialiased`} suppressHydrationWarning>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>

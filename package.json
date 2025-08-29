@@ -1,5 +1,5 @@
 {
-  "name": "Hafida-smart-portfolio",
+  "name": "Abdelhadi-smart-portfolio",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -40,13 +40,14 @@
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
     "dotenv": "^16.5.0",
-    "framer-motion": "^12.23.0",
+    "framer-motion": "^12.23.12",
     "gray-matter": "^4.0.3",
     "html-to-image": "^1.11.11",
     "langchain": "^0.3.24",
     "lucide-react": "^0.503.0",
     "next": "^15.4.5",
     "next-themes": "^0.2.1",
+    "openai": "^5.16.0",
     "postcss": "^8.4.31",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

@@ -244,7 +244,7 @@ export default function ChatHistory({ className, sessionId, userId }: ChatHistor
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-sm font-medium text-gray-900 dark:text-white">
-                      {message.role === 'user' ? 'You' : 'Hafida'}
+                      {message.role === 'user' ? 'You' : 'Abdelhadi'}
                     </span>
                     <div className="flex items-center gap-1 text-xs text-gray-500">
                       <Clock size={12} />

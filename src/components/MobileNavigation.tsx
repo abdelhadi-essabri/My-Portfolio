@@ -22,18 +22,15 @@ const MobileNavigation: React.FC<MobileNavigationProps> = ({ isOpen, onToggle })
   }, []);
 
   const navItems = [
-    { href: '/', label: 'Home', icon: Home },
-    { href: '/projects', label: 'Projects', icon: Briefcase },
-    { href: '/websites', label: 'Websites', icon: Globe },
-    { href: '/graphics', label: 'Graphics', icon: Palette },
-    { href: '/data-science', label: 'MY PLANET IN DATA', icon: Database },
-    { href: '/blog', label: 'Blog', icon: BookOpen },
+    { href: '/', label: 'Accueil', icon: Home },
+    { href: '/projects', label: 'Projets', icon: Briefcase },
+    { href: '/data-science', label: 'IA & DATA SCIENCE', icon: Database },
   ];
 
   const socialLinks = [
-    { href: 'https://github.com/hafidaso', label: 'GitHub', icon: Github },
-    { href: 'mailto:hafidabelaidagnaoui@gmail.com', label: 'Email', icon: Mail },
-    { href: 'https://linkedin.com/in/hafida-belayd', label: 'LinkedIn', icon: Linkedin },
+    { href: 'https://github.com/abdelhadi-essabri', label: 'GitHub', icon: Github },
+    { href: 'mailto:essabriabdelhadi28@gmail.com', label: 'Email', icon: Mail },
+    { href: 'https://www.linkedin.com/in/abdelhadi-essabri-9a962a196/', label: 'LinkedIn', icon: Linkedin },
   ];
 
   return (
@@ -143,7 +140,7 @@ const MobileNavigation: React.FC<MobileNavigationProps> = ({ isOpen, onToggle })
             {/* Social Links */}
             <div className="p-3 bg-green-50 dark:bg-green-900/20">
               <h3 className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-2 px-3 uppercase tracking-wide">
-                Connect
+                Contact
               </h3>
               <div className="space-y-1">
                 {socialLinks.map((link) => (
@@ -165,8 +162,8 @@ const MobileNavigation: React.FC<MobileNavigationProps> = ({ isOpen, onToggle })
             {/* Footer */}
             <div className="absolute bottom-0 left-0 right-0 p-3 border-t border-gray-200 dark:border-gray-600 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm">
               <div className="text-center text-xs text-gray-600 dark:text-gray-400">
-                <p>© 2025 Hafida Belayd</p>
-                <p className="text-xs mt-1 opacity-75">Data Analyst & AI Specialist</p>
+                <p>© 2025 Abdelhadi Essabri</p>
+                <p className="text-xs mt-1 opacity-75">Ingénieur IA & Machine Learning</p>
               </div>
             </div>
           </motion.div>
@@ -176,4 +173,4 @@ const MobileNavigation: React.FC<MobileNavigationProps> = ({ isOpen, onToggle })
   );
 };
 
-export default MobileNavigation; 
+export default MobileNavigation;

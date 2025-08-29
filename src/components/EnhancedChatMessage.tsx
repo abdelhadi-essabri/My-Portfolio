@@ -39,7 +39,7 @@ const TypingIndicator = () => {
         <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
         <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
       </div>
-      <span className="text-xs text-gray-500 ml-2">Hafida is thinking...</span>
+      <span className="text-xs text-gray-500 ml-2">Abdelhadi is thinking...</span>
     </div>
   );
 };
@@ -213,7 +213,7 @@ export default function EnhancedChatMessage({ message, isLatest = false }: Enhan
           {isBot && (
             <div className="flex items-center gap-2 mb-2 pb-2 border-b border-gray-100 dark:border-gray-700">
               <span className="text-sm font-semibold text-purple-700 dark:text-purple-300">
-                Hafida Belayd
+                Abdelhadi Essabri
               </span>
               <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
             </div>
@@ -280,7 +280,7 @@ export function EnhancedTypingIndicator() {
           {/* Sender name */}
           <div className="flex items-center gap-2 mb-2 pb-2 border-b border-gray-100 dark:border-gray-700">
             <span className="text-sm font-semibold text-purple-700 dark:text-purple-300">
-              Hafida Belayd
+              Abdelhadi Essabri
             </span>
             <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
           </div>

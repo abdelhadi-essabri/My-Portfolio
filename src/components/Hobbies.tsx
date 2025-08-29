@@ -6,11 +6,10 @@ interface Hobby {
 }
 
 const hobbies: Hobby[] = [
-    { name: 'Reading', icon: '📚' },
-    { name: 'Gaming', icon: '🎮' },
-    { name: 'Photography', icon: '📸' },
-    { name: 'Traveling', icon: '✈️' },
-    { name: 'Coding Challenges', icon: '💻' },
+  { name: 'Football', icon: '⚽' },
+  { name: 'Gaming', icon: '🎮' },
+  { name: 'Apprentissage', icon: '📖' },
+  { name: 'Traveling', icon: '✈️' },
 ];
 
 interface HobbyCardProps {

@@ -136,27 +136,36 @@ export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
     }
   });
 
-  // Extract topics from user messages
+  // Extract topics from user messages - updated for AI/ML domain
   const extractTopics = (message: string): string[] => {
     const topics: string[] = [];
     const lowerMessage = message.toLowerCase();
     
-    if (lowerMessage.includes('logo') || lowerMessage.includes('design') || lowerMessage.includes('branding')) {
-      topics.push('design');
+    if (lowerMessage.includes('ia') || lowerMessage.includes('intelligence artificielle') || lowerMessage.includes('ai') || lowerMessage.includes('artificial intelligence')) {
+      topics.push('ia');
     }
-    if (lowerMessage.includes('video') || lowerMessage.includes('motion') || lowerMessage.includes('promo')) {
-      topics.push('video');
+    if (lowerMessage.includes('machine learning') || lowerMessage.includes('ml') || lowerMessage.includes('apprentissage automatique')) {
+      topics.push('ml');
     }
-    if (lowerMessage.includes('data') || lowerMessage.includes('analysis') || lowerMessage.includes('python')) {
-      topics.push('data');
+    if (lowerMessage.includes('llm') || lowerMessage.includes('gpt') || lowerMessage.includes('transformers') || lowerMessage.includes('bert')) {
+      topics.push('llm');
     }
-    if (lowerMessage.includes('website') || lowerMessage.includes('web') || lowerMessage.includes('react')) {
-      topics.push('web');
+    if (lowerMessage.includes('rag') || lowerMessage.includes('retrieval') || lowerMessage.includes('vector')) {
+      topics.push('rag');
     }
-    if (lowerMessage.includes('price') || lowerMessage.includes('cost') || lowerMessage.includes('rate')) {
-      topics.push('pricing');
+    if (lowerMessage.includes('mlops') || lowerMessage.includes('docker') || lowerMessage.includes('kubernetes')) {
+      topics.push('mlops');
     }
-    if (lowerMessage.includes('contact') || lowerMessage.includes('email') || lowerMessage.includes('linkedin')) {
+    if (lowerMessage.includes('computer vision') || lowerMessage.includes('vision') || lowerMessage.includes('image')) {
+      topics.push('cv');
+    }
+    if (lowerMessage.includes('python') || lowerMessage.includes('pytorch') || lowerMessage.includes('tensorflow')) {
+      topics.push('tech');
+    }
+    if (lowerMessage.includes('projet') || lowerMessage.includes('project') || lowerMessage.includes('portfolio')) {
+      topics.push('projects');
+    }
+    if (lowerMessage.includes('contact') || lowerMessage.includes('collaboration') || lowerMessage.includes('email')) {
       topics.push('contact');
     }
     
@@ -407,7 +416,7 @@ export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
       }}
     >
       <div className="flex h-[600px] sm:h-[550px] md:h-[600px] lg:h-[600px] xl:h-[600px] 2xl:h-[600px] flex-col border bg-background shadow-2xl rounded-xl overflow-hidden backdrop-blur-sm">
-        <div className="flex items-center justify-between bg-gradient-to-r from-purple-600 via-blue-600 to-purple-700 p-4 relative">
+        <div className="flex items-center justify-between bg-gradient-to-r from-slate-600 via-slate-700 to-slate-800 p-4 relative">
           {/* Background pattern */}
           <div className="absolute inset-0 bg-black bg-opacity-20" />
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent" />
@@ -417,17 +426,17 @@ export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
               <Bot size={20} className="text-white drop-shadow-sm" />
             </div>
             <div className="min-w-0 flex-1">
-              <h2 className="text-white font-bold text-lg drop-shadow-sm truncate">Hafida Belayd</h2>
+              <h2 className="text-white font-bold text-lg drop-shadow-sm truncate">Abdelhadi Essabri</h2>
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse shadow-lg" />
-                <span className="text-white text-xs opacity-90 truncate">AI Assistant</span>
+                <span className="text-white text-xs opacity-90 truncate">Assistant IA</span>
               </div>
             </div>
             {conversationTopics.size > 0 && (
               <div className="flex items-center gap-1 flex-shrink-0">
-                <Sparkles size={14} className="text-purple-300" />
-                <span className="text-xs text-purple-300">
-                  {Array.from(conversationTopics).length} topics
+                <Sparkles size={14} className="text-slate-300" />
+                <span className="text-xs text-slate-300">
+                  {Array.from(conversationTopics).length} sujets
                 </span>
               </div>
             )}
@@ -486,7 +495,7 @@ export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
               message={{
                 id: "error",
                 role: "assistant",
-                content: error?.message || "Something went wrong. Please try again!",
+                content: error?.message || "Une erreur s'est produite. Veuillez réessayer !",
               }}
             />
           )}
@@ -495,76 +504,76 @@ export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
             <div className="flex flex-col items-center justify-center h-full text-center px-4 sm:px-6">
               {/* Enhanced welcome animation */}
               <div className="relative mb-4 sm:mb-6">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-purple-500 to-blue-600 rounded-full flex items-center justify-center animate-pulse shadow-2xl">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-slate-600 to-slate-800 rounded-full flex items-center justify-center animate-pulse shadow-2xl">
                   <Bot size={32} className="sm:w-10 sm:h-10 text-white drop-shadow-lg" />
                 </div>
-                <div className="absolute -inset-1 bg-gradient-to-r from-purple-500 to-blue-600 rounded-full blur opacity-30 animate-pulse" />
+                <div className="absolute -inset-1 bg-gradient-to-r from-slate-600 to-slate-800 rounded-full blur opacity-30 animate-pulse" />
               </div>
               
               <div className="mb-3 px-3 sm:px-4 py-2 bg-gradient-to-r from-green-100 to-emerald-100 dark:from-green-900/50 dark:to-emerald-900/50 text-green-700 dark:text-green-300 text-xs sm:text-sm rounded-full border border-green-200 dark:border-green-700 shadow-sm">
-                🤖 AI-Powered Assistant
+                🤖 Assistant IA Spécialisé
               </div>
               
               <h3 className="text-base sm:text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2 px-2">
-                Hi! I'm Hafida Belayd
+                Salut ! Je suis Abdelhadi Essabri
               </h3>
               <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mb-6 sm:mb-8 leading-relaxed max-w-sm px-2">
-                I'm here to help you learn about my work and expertise. Ask me anything about my projects, skills, or how we can work together!
+                Je suis ici pour vous aider à découvrir mon travail et mon expertise en IA. Posez-moi des questions sur mes projets, compétences ou collaborations !
               </p>
               
               {/* Quick Action Buttons */}
               <div className="w-full max-w-md space-y-3 sm:space-y-4 px-2">
                 <div className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-3">
-                  👋 Ask me about...
+                  👋 Demandez-moi à propos de...
                 </div>
                 
                 {/* Primary Action Buttons */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mb-4">
                   <button 
-                    onClick={() => handleSend("Tell me about your data science projects and machine learning experience")}
+                    onClick={() => handleSend("Parlez-moi de vos projets d'IA agentique, LLM et expérience en Machine Learning")}
                     className="flex items-center gap-2 p-2 sm:p-3 bg-gradient-to-r from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-800/30 text-blue-700 dark:text-blue-300 rounded-lg hover:from-blue-100 hover:to-blue-200 dark:hover:from-blue-800/40 dark:hover:to-blue-700/40 transition-all duration-200 group touch-manipulation"
                     style={{ touchAction: 'manipulation' }}
                   >
-                    <span className="text-base sm:text-lg">📊</span>
+                    <span className="text-base sm:text-lg">🤖</span>
                     <div className="text-left min-w-0 flex-1">
-                      <div className="text-xs sm:text-sm font-medium truncate">Data Science</div>
-                      <div className="text-xs opacity-75 truncate">ML & Analytics</div>
+                      <div className="text-xs sm:text-sm font-medium truncate">IA & LLM</div>
+                      <div className="text-xs opacity-75 truncate">Agentique & RAG</div>
                     </div>
                   </button>
                   
                   <button 
-                    onClick={() => handleSend("What creative design services do you offer? Show me your design portfolio")}
+                    onClick={() => handleSend("Quels sont vos services MLOps et déploiement de modèles ML en production ?")}
                     className="flex items-center gap-2 p-2 sm:p-3 bg-gradient-to-r from-purple-50 to-purple-100 dark:from-purple-900/30 dark:to-purple-800/30 text-purple-700 dark:text-purple-300 rounded-lg hover:from-purple-100 hover:to-purple-200 dark:hover:from-purple-800/40 dark:hover:to-purple-700/40 transition-all duration-200 group touch-manipulation"
                     style={{ touchAction: 'manipulation' }}
                   >
-                    <span className="text-base sm:text-lg">🎨</span>
+                    <span className="text-base sm:text-lg">⚙️</span>
                     <div className="text-left min-w-0 flex-1">
-                      <div className="text-xs sm:text-sm font-medium truncate">Design</div>
-                      <div className="text-xs opacity-75 truncate">Graphics & Branding</div>
+                      <div className="text-xs sm:text-sm font-medium truncate">MLOps</div>
+                      <div className="text-xs opacity-75 truncate">Docker & Kubernetes</div>
                     </div>
                   </button>
                   
                   <button 
-                    onClick={() => handleSend("Tell me about your web development skills and projects")}
+                    onClick={() => handleSend("Montrez-moi vos projets de Computer Vision et analyse multimodale")}
                     className="flex items-center gap-2 p-2 sm:p-3 bg-gradient-to-r from-green-50 to-green-100 dark:from-green-900/30 dark:to-green-800/30 text-green-700 dark:text-green-300 rounded-lg hover:from-green-100 hover:to-green-200 dark:hover:from-green-800/40 dark:hover:to-green-700/40 transition-all duration-200 group touch-manipulation"
                     style={{ touchAction: 'manipulation' }}
                   >
-                    <span className="text-base sm:text-lg">💻</span>
+                    <span className="text-base sm:text-lg">👁️</span>
                     <div className="text-left min-w-0 flex-1">
-                      <div className="text-xs sm:text-sm font-medium truncate">Web Dev</div>
-                      <div className="text-xs opacity-75 truncate">React & Full-stack</div>
+                      <div className="text-xs sm:text-sm font-medium truncate">Computer Vision</div>
+                      <div className="text-xs opacity-75 truncate">Multimodal AI</div>
                     </div>
                   </button>
                   
                   <button 
-                    onClick={() => handleSend("How can I contact you for a project? What are your rates and availability?")}
+                    onClick={() => handleSend("Comment puis-je vous contacter pour un projet IA ? Quels sont vos tarifs et disponibilité ?")}
                     className="flex items-center gap-2 p-2 sm:p-3 bg-gradient-to-r from-orange-50 to-orange-100 dark:from-orange-900/30 dark:to-orange-800/30 text-orange-700 dark:text-orange-300 rounded-lg hover:from-orange-100 hover:to-orange-200 dark:hover:from-orange-800/40 dark:hover:to-orange-700/40 transition-all duration-200 group touch-manipulation"
                     style={{ touchAction: 'manipulation' }}
                   >
                     <span className="text-base sm:text-lg">📞</span>
                     <div className="text-left min-w-0 flex-1">
                       <div className="text-xs sm:text-sm font-medium truncate">Contact</div>
-                      <div className="text-xs opacity-75 truncate">Hire & Rates</div>
+                      <div className="text-xs opacity-75 truncate">Collaboration</div>
                     </div>
                   </button>
                 </div>
@@ -573,25 +582,25 @@ export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
                 <div className="space-y-2">
                   <div className="flex flex-wrap gap-2 justify-center">
                     <button 
-                      onClick={() => handleSend("What programming languages and tools do you use?")}
+                      onClick={() => handleSend("Quels langages de programmation et outils utilisez-vous ?")}
                       className="text-xs bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-3 py-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors touch-manipulation"
                       style={{ touchAction: 'manipulation' }}
                     >
-                      🛠️ Skills & Tools
+                      🛠️ Compétences & Outils
                     </button>
                     <button 
-                      onClick={() => handleSend("Show me your most impressive projects")}
+                      onClick={() => handleSend("Montrez-moi vos projets les plus impressionnants")}
                       className="text-xs bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-3 py-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors touch-manipulation"
                       style={{ touchAction: 'manipulation' }}
                     >
-                      ⭐ Top Projects
+                      ⭐ Projets Phares
                     </button>
                     <button 
-                      onClick={() => handleSend("What's your educational background and certifications?")}
+                      onClick={() => handleSend("Quelle est votre formation et vos certifications ?")}
                       className="text-xs bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-3 py-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors touch-manipulation"
                       style={{ touchAction: 'manipulation' }}
                     >
-                      🎓 Education
+                      🎓 Formation
                     </button>
                   </div>
                 </div>
@@ -603,7 +612,7 @@ export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
           {messages.length > 0 && !isLoading && !showHistory && smartSuggestions.length > 0 && (
             <div className="mt-4 px-3">
               <div className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-2 text-center">
-                💡 You might also want to know...
+                💡 Vous pourriez aussi vouloir savoir...
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {smartSuggestions.map((suggestion) => (
@@ -636,7 +645,7 @@ export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
           <button
             type="button"
             className="flex w-10 h-10 flex-none items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-red-100 dark:hover:bg-red-900 text-gray-500 hover:text-red-500 transition-all duration-200 hover:scale-105 active:scale-95 min-h-[48px] min-w-[48px] touch-manipulation"
-            title="Clear chat"
+            title="Effacer le chat"
             onClick={() => {
               setMessages([]);
               setInteractionHistory([]);
@@ -653,8 +662,8 @@ export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
           <input
             value={input}
             onChange={handleInputChange}
-            placeholder="Ask me anything about Hafida's work, skills, or projects..."
-            className="flex-1 min-h-[48px] px-4 py-2 text-sm border border-gray-200 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent placeholder:text-gray-400 transition-all duration-200 touch-manipulation"
+            placeholder="Posez-moi des questions sur le travail, les compétences ou les projets d'Abdelhadi..."
+            className="flex-1 min-h-[48px] px-4 py-2 text-sm border border-gray-200 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent placeholder:text-gray-400 transition-all duration-200 touch-manipulation"
             ref={inputRef}
             autoComplete="off"
             autoCorrect="off"
@@ -672,11 +681,11 @@ export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
               "flex min-w-[48px] min-h-[48px] w-12 h-12 items-center justify-center rounded-lg transition-all duration-200 touch-manipulation",
               "disabled:pointer-events-none disabled:opacity-50",
               input && !isLoading 
-                ? "bg-gradient-to-r from-purple-500 to-blue-600 text-white hover:scale-105 shadow-lg hover:shadow-xl active:scale-95" 
+                ? "bg-gradient-to-r from-slate-600 to-slate-800 text-white hover:scale-105 shadow-lg hover:shadow-xl active:scale-95" 
                 : "bg-gray-200 dark:bg-gray-600 text-gray-400"
             )}
             disabled={!input || isLoading}
-            aria-label="Send message"
+            aria-label="Envoyer le message"
             style={{ touchAction: 'manipulation' }}
           >
             <SendHorizontal size={20} className={isLoading ? "animate-pulse" : ""} />
@@ -687,8 +696,8 @@ export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
             type="button"
             onClick={handleClose}
             className="flex min-w-[48px] min-h-[48px] w-12 h-12 items-center justify-center rounded-lg bg-red-500 hover:bg-red-600 text-white transition-all duration-200 active:scale-95 touch-manipulation ml-2"
-            title="Close chat"
-            aria-label="Close chat"
+            title="Fermer le chat"
+            aria-label="Fermer le chat"
             style={{ touchAction: 'manipulation' }}
           >
             <XCircle size={20} />
@@ -699,5 +708,3 @@ export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
     </div>
   );
 }
-
-

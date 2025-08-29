@@ -94,54 +94,56 @@ export async function POST(request: NextRequest) {
   }
 }
 
-// Intelligent fallback response based on error type
+/// Intelligent fallback response based on error type
 function getFallbackResponse(error: any): string {
   const errorMessage = error?.message?.toLowerCase() || '';
   
-  if (errorMessage.includes('api') || errorMessage.includes('openai')) {
-    return `Hi! I'm experiencing some technical difficulties with my AI systems right now, but I'm still here to help! 
+  if (errorMessage.includes('api') || errorMessage.includes('mistral')) {
+    return `Bonjour ! Je rencontre actuellement quelques difficultés techniques avec mes systèmes IA, mais je suis toujours là pour vous aider !
 
-I'm Hafida Belayd, and I specialize in:
+Je suis Abdelhadi Essabri, et je me spécialise en :
 
-🔬 **Data Science & Analytics:** Python, Machine Learning, Statistical Analysis, Power BI
-🌐 **Web Development:** React, Next.js, WordPress, Full-stack solutions  
-🎨 **Creative Design:** Graphic design, video production, 3D modeling, branding
+🤖 **Intelligence Artificielle & IA Agentique :** MCP, A2A, LangChain, systèmes multi-agents
+⚙️ **MLOps & Déploiement :** Docker, Kubernetes, pipelines CI/CD scalables
+🧠 **LLM & Architectures RAG :** Fine-tuning, LoRA, RLHF, modèles multimodaux
+👁️ **Computer Vision :** Analyse multimodale, données cliniques
 
-For immediate assistance or detailed project discussions, you can reach me directly:
-📧 hafidabelaidagnaoui@gmail.com
-💼 LinkedIn: [LinkedIn](https://www.linkedin.com/in/hafida-belayd)
+Pour une assistance immédiate ou des discussions détaillées sur vos projets IA :
+📧 essabriabdelhadi28@gmail.com
+📱 07 74 10 44 00
+💼 LinkedIn: [LinkedIn](https://www.linkedin.com/in/abdelhadi-essabri)
 
-What would you like to know about my work or how I can help with your project?`;
+Que souhaitez-vous savoir sur mon travail ou comment puis-je vous aider avec votre projet IA ?`;
   }
-  
+
   if (errorMessage.includes('timeout') || errorMessage.includes('network')) {
-    return `I'm experiencing some connectivity issues, but I'm still here to help!
+    return `Je rencontre quelques problèmes de connectivité, mais je suis toujours disponible pour vous aider !
 
-I'm Hafida Belayd, a multidisciplinary professional specializing in data science, web development, and creative design. I've worked on projects ranging from AI-powered applications to luxury brand websites.
+Je suis Abdelhadi Essabri, Ingénieur IA & Machine Learning Engineer spécialisé en IA agentique et déploiement scalable. J'ai travaillé sur des projets allant de systèmes multi-agents sécurisés à des modèles multimodaux pour la recherche clinique.
 
-**My Recent Highlights:**
-• AI Counter-Propaganda Detector with 95% accuracy
-• Global Internet Usage Analysis dashboard
-• Multiple luxury brand websites and e-commerce platforms
-• Machine learning models for predictive maintenance
+**Mes Réalisations Récentes :**
+- Système multi-agents avec MCP/A2A pour données cliniques sécurisées
+- ChatGPT interne avec RAG chez Enedis (500+ utilisateurs)
+- Pipeline MLOps complet avec monitoring continu
+- Fine-tuning de LLMs avec LoRA/RLHF pour prédictions métier
 
-Would you like to know more about any specific area of my expertise?`;
+Souhaitez-vous en savoir plus sur un domaine spécifique de mon expertise ?`;
   }
-  
+
   // General fallback
-  return `Hello! I'm Hafida Belayd. While I'm experiencing some technical difficulties with my chat system, I can still share information about my work:
+  return `Bonjour ! Je suis Abdelhadi Essabri. Bien que je rencontre quelques difficultés techniques avec mon système de chat, je peux toujours partager des informations sur mon travail :
 
-**My Expertise Areas:**
-🔬 Data Science & Machine Learning
-🌐 Web Development & E-commerce
-🎨 Graphic Design & Video Production
-📊 Business Intelligence & Analytics
+**Mes Domaines d'Expertise :**
+🤖 Intelligence Artificielle & IA Agentique
+⚙️ MLOps & Déploiement Scalable
+🧠 Large Language Models & RAG
+👁️ Computer Vision & Analyse Multimodale
 
-**Contact Me:**
-📧 hafidabelaidagnaoui@gmail.com
-💼 [LinkedIn](https://www.linkedin.com/in/hafida-belayd)
-🌐 Portfolio: https://hafida-belayd.netlify.app/
+**Me Contacter :**
+📧 essabriabdelhadi28@gmail.com
+📱 07 74 10 44 00
+💼 [LinkedIn](https://www.linkedin.com/in/abdelhadi-essabri)
+💻 [GitHub](https://github.com/abdelhadi-essabri)
 
-How can I help you with your project?`;
+Comment puis-je vous aider avec votre projet IA ?`;
 }
- 
