@@ -114,7 +114,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **Email**: [essabriabdelhadi28@gmail.com](mailto:essabriabdelhadi28@gmail.com)
 - **LinkedIn**: [abdelhadi-essabri](https://www.linkedin.com/in/abdelhadi-essabri)
 - **Portfolio**: [abdelhadi-essabri.netlify.app](https://abdelhadi-essabri.netlify.app)
-- **GitHub**: [hafidaso](https://github.com/abdelhadi-essabri)
 
 ---
 **Built with by Abdelhadi Essabri** - Empowering businesses through data, design, and technology.
